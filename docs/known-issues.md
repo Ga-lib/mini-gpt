@@ -7,4 +7,3 @@
 - Wikisource text is typed or scanned by volunteers and can have mistakes.
 - Kaggle asks for phone verification before it gives a GPU or internet access.
 - The full model has not been trained. The Kaggle notebook has not been tested on Kaggle.
-- The demo needs GitHub Pages turned on in the repo settings.

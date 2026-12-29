@@ -2,6 +2,8 @@
 
 A small GPT built from scratch in PyTorch. It learns from old Bengali books and writes Bengali one character at a time. It follows Andrej Karpathy's "Let's build GPT", with Bengali text, tests and a browser demo in plain JavaScript.
 
+**[Try the demo](https://ga-lib.github.io/mini-gpt/)**. It runs on your phone or computer.
+
 **Status:** the small model is trained. The full model (10.8 million parameters) will be trained on a free Kaggle GPU.
 
 ## Results so far
