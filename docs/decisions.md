@@ -8,3 +8,4 @@
 - 2026-12-29: The demo runs in our own JavaScript, not a ready-made runtime. It is a small download and easy to explain.
 - 2026-12-29: Weights are int8 with one scale per row. The full model becomes 10.9 MB.
 - 2026-12-29: The demo starts with the small GPT, then changes to the full one after Kaggle.
+- 2026-12-29: Train in normal 32-bit numbers. The first Kaggle run used 16-bit without loss scaling and became unstable after step 1,000.

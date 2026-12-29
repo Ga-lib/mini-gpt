@@ -99,9 +99,7 @@ def main():
         if step == args.steps:
             break
         xb, yb = get_batch(train_data, args.block_size, args.batch_size, device)
-        with torch.autocast(device, dtype=torch.float16, enabled=device == "cuda"):
-            logits = model(xb)
-        loss = loss_from(logits.float(), yb)
+        loss = loss_from(model(xb), yb)
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
