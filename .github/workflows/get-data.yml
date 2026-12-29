@@ -1,0 +1,28 @@
+name: Get data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/get_data.py, .github/workflows/get-data.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/get_data.py
+      - name: Save the text
+        run: |
+          git config user.name "Wakib Jahan Galib"
+          git config user.email "86823122+Ga-lib@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Add Bengali training text"
+          git push
