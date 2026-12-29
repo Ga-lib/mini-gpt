@@ -2,7 +2,7 @@
 
 ## Done
 - 2026-12-29: plan written
-- 2026-12-29: data download script written and tested offline
+- 2026-12-29: step 1, data downloaded and checked (1,219,740 characters, 95 different characters, 5 books)
 
 ## Next
-- Run the download on GitHub Actions and check the text (finishes step 1)
+- Step 2: character tokenizer and bigram baseline, after the step 1 questions
