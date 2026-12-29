@@ -4,22 +4,39 @@ A small GPT built from scratch in PyTorch. It learns from old Bengali books and 
 
 **[Try the demo](https://ga-lib.github.io/mini-gpt/)**. It runs on your phone or computer.
 
-**Status:** the small model is trained. The full model (10.8 million parameters) will be trained on a free Kaggle GPU.
+**Status:** both models are trained. The demo still uses the small one. The full model is next.
 
-## Results so far
+## Results
 
 | Model | Parameters | Validation loss | Training time |
 |---|---|---|---|
 | Blind guess (95 characters) | 0 | 4.55 | - |
 | Bigram baseline | 9,025 | 2.53 | 12 s on CPU |
-| Small GPT | 832,607 | **1.54** | 31 min on 2 CPU cores |
-| Full GPT | 10,811,999 | not trained yet | - |
+| Small GPT | 832,607 | 1.54 | 31 min on 2 CPU cores |
+| **Full GPT** | 10,811,999 | **1.43** | 39 min on a free Kaggle T4 GPU |
 
 Lower loss is better. Loss curves, settings and samples are in [`results/`](results).
+
+The full GPT was best at step 3,750. After that the training loss kept falling (1.20 to 1.09) but the validation loss went up (1.43 to 1.47). That is overfitting, so the saved model is the one from step 3,750.
+
+Real output from the full GPT:
+
+> কপালকুণ্ডলা জিজ্ঞাসা করিলেন, “বিমলা কোথায়?”
 
 Real output from the small GPT:
 
 > বিমলা কহিলেন, “আপন আসিয়াছি, ইংরেজ জানিতে হইবে?”
+
+### A bug worth knowing
+
+The first full run used 16-bit numbers without loss scaling. It broke after step 1,000. The only training change was to go back to 32-bit, and the same model then trained normally.
+
+| Step | 16-bit, validation loss | 32-bit, validation loss |
+|---|---|---|
+| 1,000 | 1.79 | 1.61 |
+| 1,500 | 2.43 | 1.51 |
+| 3,750 | 1.85 | **1.43** |
+| 5,000 | 1.90 | 1.47 |
 
 ## How it works
 
@@ -55,7 +72,7 @@ To train the full model for free, open [`notebooks/train.ipynb`](notebooks/train
 - It learned spelling and style, not facts. Sentences look like Bengali but do not make sense together.
 - It writes in the style of old novels, and mixes characters from different books.
 - Some words are not real words.
-- 1.2 million characters is a very small dataset.
+- 1.2 million characters is a very small dataset, so the full model starts to overfit.
 
 Lessons for each step are in [`docs/learning.md`](docs/learning.md).
 

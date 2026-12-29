@@ -1,0 +1,19 @@
+{
+  "model": "gpt",
+  "parameters": 10811999,
+  "config": {
+    "vocab_size": 95,
+    "block_size": 256,
+    "n_layer": 6,
+    "n_head": 6,
+    "n_embd": 384,
+    "dropout": 0.2
+  },
+  "best_val_loss": 1.4297,
+  "best_step": 3750,
+  "steps": 5000,
+  "batch_size": 64,
+  "learning_rate": 0.0003,
+  "training_seconds": 2343,
+  "device": "Tesla T4"
+}

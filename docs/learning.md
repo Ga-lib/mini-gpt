@@ -84,3 +84,21 @@ We compare a query with every key. A good match gets a high score. Softmax turns
    *Answer: training loss goes down but validation loss goes up.*
 2. What does the KV cache save?
    *Answer: we do not calculate the keys and values of old characters again.*
+
+## Step 5: reading the results
+
+**The numbers.** The full GPT has 10,811,999 parameters. It trained for 39 minutes on one Tesla T4. Its best validation loss is 1.43, against 1.54 for the small GPT and 2.53 for the bigram.
+
+**What does 1.43 mean?** e to the power 1.43 is about 4.2. The model is as unsure as if it was choosing between about 4 characters. The bigram chooses between about 12.6, and a blind guess between 95.
+
+**Overfitting, seen for real.** Until step 3,750 both losses fell. After that training loss fell from 1.20 to 1.09, but validation loss rose from 1.43 to 1.47. The model was starting to memorise. We kept the model from step 3,750.
+
+**The 16-bit bug.** 16-bit numbers are faster, but very small gradients turn into zero. The normal fix is loss scaling: make the loss bigger before backpropagation, then shrink the gradients again. I left that out. Validation loss fell to 1.79 and then jumped to 2.43. I changed only the number format back to 32-bit, with the same seed and settings, and the problem was gone. It was slower: 39 minutes, not 14.
+
+**Say it in an interview.** "My loss went up after 1,000 steps. I suspected 16-bit training without loss scaling, so I changed only that and trained again. The loss went down to 1.43."
+
+**Questions**
+1. The model has 10.8 million parameters and the text has 1.2 million characters. What is the danger?
+   *Answer: overfitting. The model has enough room to memorise the text.*
+2. Why change only one thing when you test a bug?
+   *Answer: if two things change, you do not know which one fixed it.*
