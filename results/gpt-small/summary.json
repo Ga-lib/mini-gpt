@@ -1,0 +1,19 @@
+{
+  "model": "gpt",
+  "parameters": 832607,
+  "config": {
+    "vocab_size": 95,
+    "block_size": 128,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "dropout": 0.1
+  },
+  "best_val_loss": 1.536,
+  "best_step": 6000,
+  "steps": 6000,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "training_seconds": 1879,
+  "device": "cpu"
+}

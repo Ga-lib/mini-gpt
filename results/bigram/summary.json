@@ -1,0 +1,14 @@
+{
+  "model": "bigram",
+  "parameters": 9025,
+  "config": {
+    "vocab_size": 95
+  },
+  "best_val_loss": 2.5297,
+  "best_step": 5000,
+  "steps": 5000,
+  "batch_size": 64,
+  "learning_rate": 0.01,
+  "training_seconds": 12,
+  "device": "cpu"
+}
