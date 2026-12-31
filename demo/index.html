@@ -51,7 +51,8 @@ let model, chars, ids, about, running = false;
 $("temp").oninput = () => { $("tempText").textContent = Number($("temp").value).toFixed(1); };
 
 async function get(file) {
-  const response = await fetch(file);
+  // Ask the server if a saved copy is still the newest one.
+  const response = await fetch(file, { cache: "no-cache" });
   if (!response.ok) throw new Error(`${file}: ${response.status}`);
   return response;
 }
