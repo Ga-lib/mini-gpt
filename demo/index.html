@@ -39,7 +39,7 @@
   <button id="go" disabled>Loading</button>
 </form>
 <div id="out" lang="bn"></div>
-<p class="small" id="info" role="status">Loading the model</p>
+<p class="small" id="info" role="status">Loading the model (11 MB)</p>
 <p class="small">The words can look real, but the stories do not make sense. This model learned spelling and style, not facts. <a href="https://github.com/Ga-lib/mini-gpt">See the code</a>.</p>
 
 <script type="module">
@@ -72,6 +72,25 @@ try {
   $("info").textContent = "The model did not load. Check your connection and reload the page.";
 }
 
+// Let the page draw and hear the Stop button.
+let rested = 0;
+async function rest() {
+  if (performance.now() - rested < 30) return;
+  await new Promise((r) => setTimeout(r));
+  rested = performance.now();
+}
+
+async function read(list) {
+  model.reset();
+  let logits;
+  for (const id of list.slice(-model.cfg.block_size)) {
+    if (!running) break;
+    logits = model.next(id);
+    await rest();
+  }
+  return logits;
+}
+
 $("form").onsubmit = async (event) => {
   event.preventDefault();
   if (running) { running = false; return; }
@@ -83,18 +102,14 @@ $("form").onsubmit = async (event) => {
   $("out").textContent = known.join("");
   $("info").textContent = known.length < typed.length
     ? "Some characters were skipped. The model only knows Bengali letters and punctuation." : about;
-  let logits = model.read(history);
-  let pause = performance.now();
+  let logits = await read(history);
   for (let i = 0; i < LENGTH && running; i++) {
     const id = sample(logits, Number($("temp").value));
     history.push(id);
     $("out").textContent += chars[id];
     // When the memory is full, keep only the newer half and go on.
-    logits = model.full ? model.read(history.slice(-(model.cfg.block_size >> 1))) : model.next(id);
-    if (performance.now() - pause > 30) {
-      await new Promise((r) => setTimeout(r));
-      pause = performance.now();
-    }
+    logits = model.full ? await read(history.slice(-(model.cfg.block_size >> 1))) : model.next(id);
+    await rest();
   }
   running = false;
   $("go").textContent = "Write again";

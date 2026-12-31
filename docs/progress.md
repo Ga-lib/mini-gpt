@@ -8,8 +8,8 @@
 - 2026-12-29: demo is live at https://ga-lib.github.io/mini-gpt/
 - 2026-12-29: step 4, full GPT trained on Kaggle (T4, 32-bit)
 - 2026-12-29: step 5, results recorded (validation loss 1.43, 39 minutes)
+- 2026-12-31: step 6, the demo now runs the full GPT (10.9 MB, matches PyTorch to 4.1e-6)
+- 2026-12-31: step 7, README checked
 
 ## Next
-- Step 6: replace the demo model with the full one (needs `mini-gpt-results.zip` from Kaggle)
-- Add the full samples file from the same zip
-- Step 7: last README check
+- Nothing left to build. Practise the questions in `docs/learning.md`

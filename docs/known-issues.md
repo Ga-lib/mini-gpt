@@ -6,5 +6,5 @@
 - The mix of old (sadhu) and newer spoken Bengali means the model's style may jump between them.
 - Wikisource text is typed or scanned by volunteers and can have mistakes.
 - Kaggle asks for phone verification before it gives a GPU or internet access.
-- The demo still runs the small GPT.
+- The demo downloads 11 MB on the first visit, and old phones will write slowly.
 - The full GPT overfits after step 3,750. More text would help most.
