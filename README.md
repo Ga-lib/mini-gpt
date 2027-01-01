@@ -75,3 +75,7 @@ To train the full model for free, open [`notebooks/train.ipynb`](notebooks/train
 Lessons for each step are in [`docs/learning.md`](docs/learning.md).
 
 The book text comes from Bengali Wikisource (CC BY-SA 4.0). The books are in the public domain.
+
+## Licence
+
+[MIT](LICENSE) for the code. The books are in the public domain, see [`data/SOURCES.md`](data/SOURCES.md).
